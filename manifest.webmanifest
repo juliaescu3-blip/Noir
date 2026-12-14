@@ -1,0 +1,16 @@
+{
+  "name": "NOIR — Your personal cinema universe",
+  "short_name": "NOIR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#100d10",
+  "theme_color": "#100d10",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

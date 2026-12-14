@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d10"><meta name="description" content="NOIR — tu universo cinematográfico personal">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>NOIR — Your personal cinema universe</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="NOIR inicio">NOIR<span>.</span><small>YOUR PERSONAL CINEMA UNIVERSE</small></a>
+  <button class="icon-btn" id="settingsBtn" aria-label="Ajustes">⚙</button>
+</header>
+<nav class="tabs" aria-label="Navegación">
+  <button class="tab active" data-view="home">Inicio</button><button class="tab" data-view="discover">Explorar</button><button class="tab" data-view="lists">Mis listas</button><button class="tab" data-view="stats">Estadísticas</button>
+</nav>
+<main>
+<section id="home" class="view active">
+  <div class="hero">
+    <p class="eyebrow">TU PRÓXIMA HISTORIA EMPIEZA AQUÍ</p>
+    <h1>Buenas noches,<br><em>cinéfila.</em></h1>
+    <p class="muted">Un universo de historias, organizado a tu manera.</p>
+    <button class="primary" data-go="discover">Descubrir películas <span>↗</span></button>
+  </div>
+  <div class="section-head"><div><p class="eyebrow">TU COLECCIÓN</p><h2>Tu espacio personal</h2></div></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span>EN MI LISTA</span><strong id="homeWatchCount">0</strong><small>Por ver</small></article>
+    <article class="stat-card"><span>YA DESCUBIERTAS</span><strong id="homeSeenCount">0</strong><small>Vistas</small></article>
+    <article class="stat-card"><span>VALORACIÓN MEDIA</span><strong id="homeAverage">—</strong><small>Sobre 5 estrellas</small></article>
+    <article class="stat-card"><span>FAVORITAS</span><strong id="homeFavCount">0</strong><small>Con 5 estrellas</small></article>
+  </div>
+  <div class="section-head"><div><p class="eyebrow">PARA EMPEZAR</p><h2>Una selección de muestra</h2></div><button class="text-btn" data-go="discover">Ver catálogo ↗</button></div>
+  <div id="homePicks" class="poster-grid"></div>
+  <p class="tiny-note">Los títulos de muestra sirven para probar NOIR. Conecta TMDB en Ajustes para buscar en un catálogo mucho más amplio.</p>
+</section>
+<section id="discover" class="view">
+  <div class="section-head"><div><p class="eyebrow">EL SÉPTIMO ARTE, A TU ALCANCE</p><h1>Explorar</h1></div></div>
+  <div class="search-row"><input id="searchInput" type="search" placeholder="Película, serie, actor..." autocomplete="off"><button id="searchBtn" class="primary compact">Buscar</button></div>
+  <div class="filters"><button class="filter active" data-type="all">Todo</button><button class="filter" data-type="movie">Películas</button><button class="filter" data-type="tv">Series</button><select id="sortSelect" aria-label="Ordenar"><option value="popular">Populares</option><option value="rating">Mejor valoradas</option><option value="year">Más recientes</option></select></div>
+  <div id="catalog" class="poster-grid"></div><p id="catalogMessage" class="muted center">Busca un título o explora la selección de muestra.</p>
+</section>
+<section id="lists" class="view">
+  <div class="section-head"><div><p class="eyebrow">TU ARCHIVO PERSONAL</p><h1>Mis listas</h1></div></div>
+  <div class="list-switch"><button class="list-tab active" data-list="watch">Quiero ver <b id="watchCount">0</b></button><button class="list-tab" data-list="seen">Vistas <b id="seenCount">0</b></button><button class="list-tab" data-list="favorites">Favoritas <b id="favCount">0</b></button></div>
+  <div id="myList" class="poster-grid"></div><p id="listEmpty" class="empty-state">Tu colección empieza con una historia. Explora y guarda tu primer título.</p>
+</section>
+<section id="stats" class="view">
+  <div class="section-head"><div><p class="eyebrow">NOIR MONTHLY</p><h1>Tus estadísticas</h1></div></div>
+  <div class="month-card"><span id="monthLabel" class="eyebrow">ESTE MES</span><h2 id="monthTitle">Tu mes cinematográfico</h2><p class="muted">Tus datos se calculan a partir de los títulos que marques como vistos.</p></div>
+  <div class="stats-grid">
+    <article class="stat-card"><span>PELÍCULAS VISTAS</span><strong id="monthMovies">0</strong><small>Este mes</small></article>
+    <article class="stat-card"><span>SERIES MARCADAS</span><strong id="monthShows">0</strong><small>Este mes</small></article>
+    <article class="stat-card"><span>NOTA MEDIA</span><strong id="monthAverage">—</strong><small>Este mes</small></article>
+    <article class="stat-card"><span>MINUTOS REGISTRADOS</span><strong id="monthMinutes">0</strong><small>Duración conocida</small></article>
+  </div>
+  <div class="insight-card"><p class="eyebrow">DATO CURIOSO</p><h2 id="funFact">Cada película que ves añade una nueva página a tu historia.</h2><p class="muted" id="topGenre">Cuando registres más títulos, NOIR descubrirá tus patrones.</p></div>
+  <p class="tiny-note">Las estadísticas son personales y se basan en tus registros. El tiempo de series se calcula solo cuando se conoce la duración del episodio o la temporada.</p>
+</section>
+</main>
+<footer><span>NOIR<span class="wine">.</span></span><small>EVERY STORY HAS A PLACE.</small></footer>
+</div>
+<dialog id="detailDialog"><button class="dialog-close" id="closeDetail">×</button><div id="detailContent"></div></dialog>
+<dialog id="settingsDialog"><button class="dialog-close" id="closeSettings">×</button><p class="eyebrow">PERSONALIZA TU EXPERIENCIA</p><h2>Ajustes de NOIR</h2><label class="field-label" for="tmdbToken">TMDB Read Access Token</label><textarea id="tmdbToken" rows="3" placeholder="Pega aquí tu token de acceso de TMDB"></textarea><p class="tiny-note">El token se guarda únicamente en este navegador. Consíguelo creando una cuenta en themoviedb.org y generando una clave API de lectura. Sin token, puedes probar las funciones con el catálogo de muestra.</p><button class="primary full" id="saveSettings">Guardar ajustes</button><button class="secondary full" id="exportData">Exportar mi colección (JSON)</button><button class="secondary full" id="clearData">Borrar mis datos de este dispositivo</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
