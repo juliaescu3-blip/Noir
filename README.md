@@ -35,3 +35,5 @@ El token queda guardado en el almacenamiento local del navegador de ese disposit
 - El catálogo de muestra es pequeño. La búsqueda TMDB amplía los resultados cuando se configura el token.
 - La disponibilidad de streaming por país y las recomendaciones avanzadas requieren integrar endpoints/datos adicionales y revisar licencias y atribuciones de TMDB.
 - Los datos de estadísticas son tan completos como los registros que introduzcas.
+- Noir primera publicación
+- 
